@@ -1,0 +1,105 @@
+{
+  "name": "AUD/USD High-Frequency Trading Agent",
+  "version": "2.0.0",
+  "description": "Real-time AUD/USD trading signals with live data integration, economic analysis, and technical trend monitoring",
+  "author": "Custom Build",
+  "created": "2026-02-02",
+  "currency_pair": "AUD/USD",
+  "trading_style": "high_frequency_day_trading",
+
+  "data_sources": {
+    "forex_rates": {
+      "primary": "frankfurter.app",
+      "backup": "exchangerate-api.com",
+      "realtime": "Alpha Vantage (if API key available)"
+    },
+    "economic_calendar": {
+      "primary": "tradingeconomics.com",
+      "backup": "investing.com"
+    },
+    "commodity_prices": {
+      "iron_ore": "Business Insider/Reuters",
+      "gold": "goldprice.org API"
+    },
+    "central_banks": {
+      "rba": "rba.gov.au",
+      "fed": "federalreserve.gov"
+    }
+  },
+
+  "agents": [
+    {
+      "name": "live_data_fetcher",
+      "file": "agents/live_data_fetcher.md",
+      "purpose": "Fetch real-time forex rates, commodities, and economic data using curl/httpie"
+    },
+    {
+      "name": "economic_analyzer",
+      "file": "agents/economic_analyzer.md",
+      "purpose": "Analyze economic indicators and their impact on AUD/USD"
+    },
+    {
+      "name": "technical_analyzer",
+      "file": "agents/technical_analyzer.md",
+      "purpose": "Perform technical analysis including trends, patterns, and momentum"
+    },
+    {
+      "name": "signal_generator",
+      "file": "agents/signal_generator.md",
+      "purpose": "Combine all analysis to generate actionable BUY/SELL/HOLD signals"
+    }
+  ],
+
+  "skills": [
+    {
+      "name": "economic-indicators",
+      "file": "skills/economic-indicators.md",
+      "description": "Reference guide for AUD/USD economic indicators"
+    },
+    {
+      "name": "technical-patterns",
+      "file": "skills/technical-patterns.md",
+      "description": "Technical analysis patterns and their trading implications"
+    }
+  ],
+
+  "scripts": [
+    {
+      "name": "fetch_audusd.sh",
+      "file": "scripts/fetch_audusd.sh",
+      "description": "Fetch live AUD/USD rate"
+    },
+    {
+      "name": "fetch_commodities.sh",
+      "file": "scripts/fetch_commodities.sh",
+      "description": "Fetch gold and commodity prices"
+    },
+    {
+      "name": "monitor_rates.sh",
+      "file": "scripts/monitor_rates.sh",
+      "description": "Continuous rate monitoring with alerts"
+    }
+  ],
+
+  "risk_management": {
+    "max_risk_per_trade": "1-2%",
+    "default_stop_loss_pips": 35,
+    "min_risk_reward_ratio": 1.5,
+    "max_daily_trades": 10,
+    "max_daily_loss_percent": 5
+  },
+
+  "trading_sessions": {
+    "sydney": { "open": "22:00", "close": "07:00", "timezone": "UTC", "volatility": "low" },
+    "tokyo": { "open": "00:00", "close": "09:00", "timezone": "UTC", "volatility": "medium" },
+    "london": { "open": "08:00", "close": "17:00", "timezone": "UTC", "volatility": "high" },
+    "new_york": { "open": "13:00", "close": "22:00", "timezone": "UTC", "volatility": "high" }
+  },
+
+  "update_intervals": {
+    "price_check": "1 minute",
+    "technical_analysis": "15 minutes",
+    "economic_data": "1 hour",
+    "signal_generation": "15 minutes"
+  }
+}

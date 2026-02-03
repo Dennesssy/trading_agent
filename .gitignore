@@ -1,0 +1,17 @@
+# Data files (contain live fetched data)
+data/
+
+# Log files
+logs/
+
+# macOS
+.DS_Store
+
+# Editor files
+*.swp
+*.swo
+*~
+
+# API keys (if any)
+.env
+*.env
